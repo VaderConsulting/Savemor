@@ -1,0 +1,499 @@
+﻿using Database;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using System.Web;
+
+namespace Web
+{
+    public static class Helper
+    {
+        public static IEnumerable<Category> GetCategories()
+        {
+            string ConnectionString = GetConnectionString();
+
+            ClassesDataContext Context = new ClassesDataContext(ConnectionString);
+
+            IEnumerable<Category> Categories = from c in Context.Categories
+                                               where c.ParentID == 0
+                                               orderby c.SortOrder
+                                               orderby c.Name
+                                               select c;
+            return Categories.Distinct();
+
+        }
+
+        public static IEnumerable<Database.Product> GetRelatedOrSimilarProducts(int ProductID, string View)
+        {
+            string ConnectionString = GetConnectionString();
+
+            ClassesDataContext Context = new ClassesDataContext(ConnectionString);
+
+            StringBuilder Query = new StringBuilder();
+            Query.AppendLine("select Distinct RelatedProductID as ID, RelatedProductName as Name, ISNULL(NULLIF(RTRIM(LTRIM(Image)),''),'../Images/noimage.png') AS Image, ScheduleID --, MatchType as MatchReason, MatchValue");
+            Query.AppendLine("FROM");
+            Query.AppendLine("(");
+            Query.AppendLine("SELECT p.ID as RelatedProductID, REPLACE(p.name,'''','`') as RelatedProductName, 'Same End Use' as MatchType, e.name as MatchValue, p.Image, p.Approved, p.ScheduleID");
+            Query.AppendLine("FROM Product p");
+            Query.AppendLine("--End Use");
+            Query.AppendLine("INNER JOIN ProductEndUse pe ON p.ID = pe.ProductID");
+            Query.AppendLine("INNER JOIN EndUse e ON e.ID = pe.EndUseID");
+            Query.AppendLine("WHERE e.ID IN (select pe2.EndUseID from product p2 inner join ProductEndUse pe2 on p2.id = pe2.productid where p2.id = " + ProductID + " AND p2.Approved = 1 AND p2.InStoreOnly = 0 AND p2.CoreProduct = 1) AND p.Approved = 1 AND p.InStoreOnly = 0 AND p.CoreProduct = 1 AND p.Id <> " + ProductID);
+            Query.AppendLine("UNION");
+            Query.AppendLine("SELECT p.ID as RelatedProductID, REPLACE(p.name,'''','`') as RelatedProductName, 'Same Condition' as MatchType, c.name as MatchValue, p.Image, p.Approved, p.ScheduleID");
+            Query.AppendLine("FROM Product p");
+            Query.AppendLine("-- Condition");
+            Query.AppendLine("INNER JOIN ProductCondition pc ON p.ID = pc.ProductID");
+            Query.AppendLine("INNER JOIN Condition c ON c.ID = pc.ConditionID");
+            Query.AppendLine("WHERE c.ID IN (select pc2.ConditionID from product p2 inner join ProductCondition pc2 on p2.id = pc2.productid where p2.id = " + ProductID + " AND p2.Approved = 1 AND p2.InStoreOnly = 0 AND p2.CoreProduct = 1) AND p.Approved = 1 AND p.InStoreOnly = 0 AND p.CoreProduct = 1 AND p.Id <> " + ProductID);
+            Query.AppendLine("UNION");
+            Query.AppendLine("SELECT p.ID as RelatedProductID, REPLACE(p.name,'''','`') as RelatedProductName, 'Same Ingredient' as MatchType, i.name as MatchValue, p.Image, p.Approved, p.ScheduleID");
+            Query.AppendLine("FROM Product p");
+            Query.AppendLine("-- Ingredient");
+            Query.AppendLine("INNER JOIN ProductIngredient pi ON p.ID = pi.ProductID");
+            Query.AppendLine("INNER JOIN Ingredient i ON i.ID = pi.IngredientID");
+            Query.AppendLine("WHERE i.ID IN (select pi2.IngredientID from product p2 inner join ProductIngredient pi2 on p2.id = pi2.productid where p2.id = " + ProductID + " AND p2.Approved = 1 AND p2.InStoreOnly = 0 AND p2.CoreProduct = 1) AND p.Approved = 1 AND p.InStoreOnly = 0 AND p.CoreProduct = 1 AND p.Id <> " + ProductID);
+            Query.AppendLine(") x");
+
+            IEnumerable<Database.Product> Products = Context.ExecuteQuery<Database.Product>(Query.ToString());
+            return Products;
+        }
+
+        public static string GetMaxCategorySaving()
+        {
+            string ConnectionString = GetConnectionString();
+
+            ClassesDataContext Context = new ClassesDataContext(ConnectionString);
+
+            int MaximumSaving = (from c in Context.Categories
+                                 where c.ParentID == 0
+                                 orderby c.SortOrder
+                                 orderby c.Name
+                                 select c.Saving).Max();
+
+            return MaximumSaving.ToString();
+        }
+
+        public static string GetDisclaimer(int ScheduleID, int InStoreOnly, int EndUseID)
+        {
+            string Disclaimer = "";
+
+            
+
+            return Disclaimer;
+        }
+
+        public static string GetProductImage(int ScheduleID, int InStoreOnly, int EndUseID, string CurrentImage)
+        {
+            string Image = "";
+
+
+
+            return Image;
+        }
+
+        public static IEnumerable<Store> GetStores()
+        {
+            string ConnectionString = GetConnectionString();
+
+            ClassesDataContext Context = new ClassesDataContext(ConnectionString);
+
+            IEnumerable<Store> Stores = from s in Context.Stores
+                                        where s.ShowOnWebsite == true
+                                        orderby s.Name
+                                        select s;
+            return Stores.Distinct();
+
+        }
+
+        //public static IEnumerable<Database.Product> GetProducts(int CategoryID, int Skip, int Page, out int TotalRecordCount)
+        //{
+        //    string ConnectionString = GetConnectionString();
+
+        //    ClassesDataContext Context = new ClassesDataContext(ConnectionString);
+
+        //    IEnumerable<Database.Product> Products = null;
+
+        //    if (CategoryID != 0)
+        //    {
+        //        Products = from p in Context.Products
+        //                   join pc in Context.ProductCategories on p.ID equals pc.ProductID
+        //                   join c in Context.Categories on pc.CategoryID equals c.ID
+        //                   where p.Approved == true && p.InStoreOnly == false && c.ID == CategoryID
+        //                   orderby p.Name
+        //                   select p;
+        //    }
+        //    else
+        //    {
+        //        Products = from p in Context.Products
+        //                   where p.Approved == true && p.InStoreOnly == false
+        //                   orderby p.Name
+        //                   select p;
+        //    }
+
+        //    TotalRecordCount = Products.Distinct().Count();
+
+        //    return Products.Distinct().Skip(Skip * (Page - 1)).Take(Skip);
+        //}
+
+        //public static IEnumerable<Database.Product> GetProducts(string SearchString, int Skip, int Page, out int TotalRecordCount)
+        //{
+        //    string ConnectionString = GetConnectionString();
+
+        //    ClassesDataContext Context = new ClassesDataContext(ConnectionString);
+
+        //    // =============================================================================================
+        //    StringBuilder OutsideWhereClause = new StringBuilder();
+        //    StringBuilder InsideWhereClause = new StringBuilder();
+        //    string[] OrderByFieldNames = { "Product.Name" };
+        //    StringBuilder Joins = new StringBuilder();
+
+        //    #region Compose SQL statement
+
+        //    string[] Fields = { 
+        //                       "Product.ID", "Product.UPI", "Product.Name", 
+        //                       "Image = CASE ISNULL(Product.Image,'') WHEN '' THEN CAST(0 As Bit) ELSE CAST (1 as Bit) END", 
+        //                       "Description = CASE ISNULL(Product.Description,'') WHEN '' THEN CAST(0 As Bit) ELSE CAST (1 as Bit) END",
+        //                       "CAST(Product.Recommended AS Bit) AS Recommended", "Schedule.Name AS ScheduleName", "Category.Name AS CategoryName",
+        //                       "CAST(Product.Approved AS Bit) AS Active", "Product.PrivateLabelUPI", "Product.Price", 
+        //                       "Product.RecommendedPrice", "CAST(Product.InStoreOnly AS Bit) AS InStoreOnly", "Product.Limit", "CAST(Product.ShelfTalker AS Bit) AS ShelfTalker"
+        //                      };
+
+        //    #endregion
+
+        //    OutsideWhereClause.Append("Approved = 1");
+        //    OutsideWhereClause.Append(" AND CoreProduct = 1");
+
+        //    InsideWhereClause.Append("Product.Name like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.UPI like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Brand.Name like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Category.Name like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Schedule.Name like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Condition.Name like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("ConditionLinkedWithIngredient.Name like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("EndUse.Name like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.Description like '%" + SearchString + "%' OR ");
+
+        //    InsideWhereClause.Append("Product.CustomString1 like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.CustomString2 like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.CustomString3 like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.CustomString4 like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.CustomString5 like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.CustomString6 like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.CustomString7 like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.CustomString8 like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.CustomString9 like '%" + SearchString + "%' OR ");
+        //    InsideWhereClause.Append("Product.CustomString10 like '%" + SearchString + "%' OR ");
+
+        //    InsideWhereClause.Append("Ingredient.Name like '%" + SearchString + "%'");
+
+        //    #region Joins...
+        //    // Brand
+        //    Joins.Append("LEFT OUTER JOIN Brand ON Product.BrandID = Brand.ID ");
+
+        //    //Category
+        //    Joins.Append("LEFT OUTER JOIN ProductCategory ON Product.ID = ProductCategory.ProductID ");
+        //    Joins.Append("LEFT OUTER JOIN Category ON ProductCategory.CategoryID = Category.ID ");
+
+        //    // End Use
+        //    Joins.Append("LEFT OUTER JOIN ProductEndUse ON Product.ID = ProductEndUse.ProductID ");
+        //    Joins.Append("LEFT OUTER JOIN EndUse ON ProductEndUse.EndUseID = EndUse.ID ");
+
+        //    // Ingredient
+        //    Joins.Append("LEFT OUTER JOIN ProductIngredient ON Product.ID = ProductIngredient.ProductID ");
+        //    Joins.Append("LEFT OUTER JOIN Ingredient ON ProductIngredient.IngredientID = Ingredient.ID ");
+
+        //    // Conditions (related to ingredient)
+        //    Joins.Append("LEFT OUTER JOIN ConditionIngredient AS CI ON Ingredient.ID = CI.IngredientID ");
+        //    Joins.Append("LEFT OUTER JOIN Condition AS ConditionLinkedWithIngredient ON ConditionLinkedWithIngredient.ID = CI.ConditionID ");
+
+        //    // Schedule
+        //    Joins.Append("LEFT OUTER JOIN Schedule ON Product.ScheduleID = Schedule.ID ");
+
+        //    // Condition
+        //    Joins.Append("LEFT OUTER JOIN ProductCondition ON Product.ID = ProductCondition.ProductID ");
+        //    Joins.Append("LEFT OUTER JOIN Condition ON ProductCondition.ConditionID = Condition.ID ");
+        //    #endregion
+
+        //    // Build query
+        //    string InsideClause = InsideWhereClause.ToString();
+        //    if (InsideClause.EndsWith(" OR "))
+        //    {
+        //        InsideClause = InsideClause.Substring(0, InsideClause.Length - 3);
+        //    }
+
+        //    string Query = BuildQuery("Product", Fields, OrderByFieldNames, OutsideWhereClause.ToString(), InsideClause, Joins.ToString());
+
+        //    IEnumerable<Database.Product> Products = null;
+
+        //    Query = "SELECT DISTINCT " + Query;
+
+        //    Debug.Print("<!--- Query: " + Query + "-->");
+
+        //    Products = Context.ExecuteQuery<Database.Product>(Query);
+
+        //    //Products = from p in Context.Products
+        //    //            join pc in Context.ProductCategories on p.ID equals pc.ProductID
+        //    //            join c in Context.Categories on pc.CategoryID equals c.ID
+        //    //            where p.Approved == true && p.InStoreOnly == false && c.ID == SearchString
+        //    //            orderby p.Name
+        //    //            select p;
+
+        //    TotalRecordCount = Products.ToList().Count();
+
+        //    return Products.Distinct().Skip(Skip * (Page - 1)).Take(Skip);
+        //}
+
+        public static System.Data.DataSet GetProducts(string SearchString, int Skip, int Page, out int TotalRecordCount)
+        {
+            string ConnectionString = GetConnectionString();
+            System.Data.DataSet Data = null;
+
+            TotalRecordCount = 0;
+
+            //ClassesDataContext Context = new ClassesDataContext(ConnectionString);
+
+            // =============================================================================================
+            StringBuilder OutsideWhereClause = new StringBuilder();
+            StringBuilder InsideWhereClause = new StringBuilder();
+            string[] OrderByFieldNames = { "Product.Name" };
+            StringBuilder Joins = new StringBuilder();
+
+            #region Compose SQL statement
+
+            string[] Fields = { 
+                               "Product.ID", "Product.Name", 
+                               "Product.Image", 
+                               "Product.Description",
+                               "CAST(Product.Recommended AS Bit) AS Recommended", "Schedule.Name AS ScheduleName", "Category.Name AS CategoryName",
+                               "Product.Price", 
+                               "Product.RecommendedPrice",
+                               "Product.ScheduleID",
+                               "Product.InStoreOnly",
+                               "EndUse.ID AS EndUseID"
+                              };
+
+            #endregion
+
+            OutsideWhereClause.Append("Approved = 1");
+            OutsideWhereClause.Append(" AND CoreProduct = 1");
+            //OutsideWhereClause.Append(" AND CAST(Product.InStoreOnly AS Bit) = 0");
+            OutsideWhereClause.Append(" AND CAST(Product.Approved AS Bit) = 1");
+
+            InsideWhereClause.Append("Product.Name like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.UPI like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Brand.Name like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Category.Name like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Schedule.Name like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Condition.Name like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("ConditionLinkedWithIngredient.Name like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("EndUse.Name like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.Description like '%" + SearchString + "%' OR ");
+
+            InsideWhereClause.Append("Product.CustomString1 like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.CustomString2 like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.CustomString3 like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.CustomString4 like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.CustomString5 like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.CustomString6 like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.CustomString7 like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.CustomString8 like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.CustomString9 like '%" + SearchString + "%' OR ");
+            InsideWhereClause.Append("Product.CustomString10 like '%" + SearchString + "%' OR ");
+
+            InsideWhereClause.Append("Ingredient.Name like '%" + SearchString + "%'");
+
+            #region Joins...
+            // Brand
+            Joins.Append("LEFT OUTER JOIN Brand ON Product.BrandID = Brand.ID ");
+
+            //Category
+            Joins.Append("LEFT OUTER JOIN ProductCategory ON Product.ID = ProductCategory.ProductID ");
+            Joins.Append("LEFT OUTER JOIN Category ON ProductCategory.CategoryID = Category.ID ");
+
+            // End Use
+            Joins.Append("LEFT OUTER JOIN ProductEndUse ON Product.ID = ProductEndUse.ProductID ");
+            Joins.Append("LEFT OUTER JOIN EndUse ON ProductEndUse.EndUseID = EndUse.ID ");
+
+            // Ingredient
+            Joins.Append("LEFT OUTER JOIN ProductIngredient ON Product.ID = ProductIngredient.ProductID ");
+            Joins.Append("LEFT OUTER JOIN Ingredient ON ProductIngredient.IngredientID = Ingredient.ID ");
+
+            // Conditions (related to ingredient)
+            Joins.Append("LEFT OUTER JOIN ConditionIngredient AS CI ON Ingredient.ID = CI.IngredientID ");
+            Joins.Append("LEFT OUTER JOIN Condition AS ConditionLinkedWithIngredient ON ConditionLinkedWithIngredient.ID = CI.ConditionID ");
+
+            // Schedule
+            Joins.Append("LEFT OUTER JOIN Schedule ON Product.ScheduleID = Schedule.ID ");
+
+            // Condition
+            Joins.Append("LEFT OUTER JOIN ProductCondition ON Product.ID = ProductCondition.ProductID ");
+            Joins.Append("LEFT OUTER JOIN Condition ON ProductCondition.ConditionID = Condition.ID ");
+            #endregion
+
+            // Build query
+            string InsideClause = InsideWhereClause.ToString();
+            if (InsideClause.EndsWith(" OR "))
+            {
+                InsideClause = InsideClause.Substring(0, InsideClause.Length - 3);
+            }
+
+            string Query = BuildQuery("Product", Fields, OrderByFieldNames, OutsideWhereClause.ToString(), InsideClause, Joins.ToString());
+
+            // Determine total record count
+            Data = Core.SQL.Functions.Execute("SELECT DISTINCT " + Query, ConnectionString);
+
+            if (Data.Tables.Count > 0)
+            {
+                TotalRecordCount = Data.Tables[0].Rows.Count;
+            }
+
+            // Now split the records down for paging purposes
+            Data = Core.SQL.Functions.PageData("Products", Query, Skip * (Page - 1), Skip, ConnectionString);
+
+            return Data;
+        }
+
+        public static System.Data.DataSet GetProducts(int CategoryID, int Skip, int Page, out int TotalRecordCount)
+        {
+            string ConnectionString = GetConnectionString();
+            string Query = "";
+            System.Data.DataSet Data = null;
+            
+            //ClassesDataContext Context = new ClassesDataContext(ConnectionString);
+
+            TotalRecordCount = 0;
+
+            if (CategoryID != 0)
+            {
+                //Query = "Product.ID, Product.Name, ISNULL(NULLIF(RTRIM(LTRIM(Product.Image)),''),'../Images/noimage.png') AS Image, DENSE_RANK() OVER (ORDER BY Product.Name ) As 'RowNumber' from Product left join productcategory pc on pc.ProductID = Product.ID left join category c on c.ID = pc.CategoryID where Product.approved = 1 and Product.InStoreOnly = 0 and Product.CoreProduct = 1 and c.id = " + CategoryID + " ORDER BY Product.Name";
+                Query = "Product.ID, Product.Name, ISNULL(NULLIF(RTRIM(LTRIM(Product.Image)),''),'../Images/noimage.png') AS Image, DENSE_RANK() OVER (ORDER BY Product.Name ) As 'RowNumber' from Product left join productcategory pc on pc.ProductID = Product.ID left join category c on c.ID = pc.CategoryID where Product.approved = 1 and Product.CoreProduct = 1 and c.id = " + CategoryID + " ORDER BY Product.Name";
+            }
+            else
+            {
+                //Query = "Product.ID, Product.Name, ISNULL(NULLIF(RTRIM(LTRIM(Product.Image)),''),'../Images/noimage.png') AS Image, DENSE_RANK() OVER (ORDER BY Product.Name ) As 'RowNumber' from Product where Product.approved = 1 and Product.InStoreOnly = 0 AND Product.CoreProduct = 1 ORDER BY Product.Name";
+                Query = "Product.ID, Product.Name, ISNULL(NULLIF(RTRIM(LTRIM(Product.Image)),''),'../Images/noimage.png') AS Image, DENSE_RANK() OVER (ORDER BY Product.Name ) As 'RowNumber' from Product where Product.approved = 1 AND Product.CoreProduct = 1 ORDER BY Product.Name";
+            }
+
+            // Determine total record count
+            Data = Core.SQL.Functions.Execute("SELECT DISTINCT " + Query, ConnectionString);
+
+            if (Data.Tables.Count > 0)
+            {
+                TotalRecordCount = Data.Tables[0].Rows.Count;
+            }
+
+            // Now split the records down for paging purposes
+            Data = Core.SQL.Functions.PageData("Products", Query, Skip * (Page - 1), Skip, ConnectionString);
+
+            return Data;
+            //return Products.Distinct().Skip(Skip * (Page - 1)).Take(Skip);
+        }
+
+        public static Database.Product GetProduct(int ProductID)
+        {
+            string ConnectionString = GetConnectionString();
+
+            ClassesDataContext Context = new ClassesDataContext(ConnectionString);
+
+            Database.Product Product = null;
+
+            Product = (from p in Context.Products
+                       where p.Approved == true && p.InStoreOnly == false && p.ID == ProductID
+                       select p).FirstOrDefault();
+
+            return Product;
+        }
+
+        private static string BuildQuery(string TableName, string[] FieldNames, string[] OrderByFieldNames, string OutsideWhereClause, string InsideWhereClause, string Joins)
+        {
+            StringBuilder Builder = new StringBuilder();
+            int Counter = 0;
+
+            foreach (string f in FieldNames)
+            {
+                Counter += 1;
+                Builder.Append(f);
+                if (Counter < FieldNames.Length)
+                    Builder.Append(", ");
+                else
+                    Builder.Append(" ");
+            }
+
+            Builder.Append(", CAST(DENSE_RANK() OVER (ORDER BY ");
+
+            Counter = 0;
+
+            if (OrderByFieldNames != null)
+            {
+                foreach (string o in OrderByFieldNames)
+                {
+                    Counter += 1;
+                    Builder.Append(o);
+                    if (Counter < OrderByFieldNames.Length)
+                        Builder.Append(", ");
+                    else
+                        Builder.Append(" ");
+                }
+            }
+
+            Builder.Append(") AS int) As 'RowNumber' ");
+            Builder.Append(" FROM " + TableName + " ");
+            Builder.Append(Joins);
+
+            if (InsideWhereClause.Length > 0 || OutsideWhereClause.Length > 0) Builder.Append("WHERE ");
+
+            if (InsideWhereClause.Length > 0)
+            {
+                Builder.Append("(");
+                Builder.Append(InsideWhereClause);
+                Builder.Append(")");
+            }
+
+            if (InsideWhereClause.Length > 0 && OutsideWhereClause.Length > 0) Builder.Append(" AND ");
+
+            if (OutsideWhereClause.Length > 0)
+            {
+                Builder.Append("(");
+                Builder.Append(OutsideWhereClause);
+                Builder.Append(")");
+            }
+
+            if (OrderByFieldNames != null)
+            {
+                Builder.Append(" ORDER BY ");
+
+                foreach (string o in OrderByFieldNames)
+                {
+                    Counter += 1;
+                    Builder.Append(o);
+                    if (Counter < OrderByFieldNames.Length)
+                        Builder.Append(", ");
+                    else
+                        Builder.Append(" ");
+                }
+            }
+
+            return Builder.ToString();
+        }
+
+        private static string GetConnectionString()
+        {
+            string ProductionConnectionString = @"Data Source=tcp:sql2k1201.discountasp.net;Initial Catalog=SQL2012_925925_savemor;User ID=REDACTED;Password=REDACTED;";
+            string DevelopmentConnectionsString = @"Data Source=localhost\sqlexpress;Initial Catalog=SQL2012_925925_savemor;User ID=REDACTED;Password=REDACTED;";
+            string ConnectionString = ProductionConnectionString;
+
+            if (Debugger.IsAttached)
+            {
+                ConnectionString = DevelopmentConnectionsString;
+            }
+
+            // Override
+            //ConnectionString = DevelopmentConnectionsString;
+
+            return ConnectionString;
+        }
+    }
+}

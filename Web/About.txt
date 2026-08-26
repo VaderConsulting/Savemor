@@ -1,0 +1,23 @@
+﻿
+Q. What is to be shown on the right (where “Antioxidants” is) 
+A. This is the list of Conditions, departments (End uses field), Brands
+
+Q. What is the dropdown used for when showing a single product? 
+A. This is a filter to show only conditions or Departments or Brands or ALL
+
+Q. What is the dropdown used for when showing multiple products? 
+A. This is a filter to show only conditions or Departments or Brands or ALL
+
+Q. What is a “related” product? 
+A. A related product is all products linked to a condition or end use but not the same active ingredient.
+
+Q. What is a “similar” product? 
+A. Same active ingredient
+
+Q. What disclaimer information needs to be shown?  
+A. There is a list of disclaimers dependent on Schedule, active ingredients,   
+
+Q. Is the same disclaimer for every product? Or.. ? 
+A. No it is a criteria based disclaimer. This also applies to photos.
+
+ 

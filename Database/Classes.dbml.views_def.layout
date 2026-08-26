@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 24, 25.375" name="Classes">
+  <DataContextMoniker Name="/ClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="f90c0720-5e32-4288-b253-8693a587b67f" absoluteBounds="0.75, 0.75, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/ClassesDataContext/Audit" />
+      <nestedChildShapes>
+        <elementListCompartment Id="085a4a31-a58a-4e35-b58b-3bc110262e5b" absoluteBounds="0.765, 1.21, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1a0fbbee-53b3-4a44-9ce0-d2b804b3397f" absoluteBounds="3.75, 0.75, 2, 1.9631982421875">
+      <DataClassMoniker Name="/ClassesDataContext/Brand" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d7d80c58-c118-49bd-b333-30ea16477505" absoluteBounds="3.765, 1.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a3a9a6bb-a3d7-4535-93fa-73efdd805016" absoluteBounds="3.75, 3.75, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/ClassesDataContext/Catalog" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0db4567e-19e4-418e-aee4-97b681e9bfa8" absoluteBounds="3.765, 4.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5af90267-d8f1-4975-855a-e4353a2b6a7f" absoluteBounds="6.75, 0.75, 2, 2.9247054036458326">
+      <DataClassMoniker Name="/ClassesDataContext/Category" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e43e6f80-d1f3-4d7e-9285-21c2ddc232db" absoluteBounds="6.765, 1.21, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0ffcb835-a042-40b5-aab2-bf58cf07f600" absoluteBounds="0.75, 6.75, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/ClassesDataContext/Certificate" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3c7583fd-fbe7-4c46-9941-73d4826b6c26" absoluteBounds="0.765, 7.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6184f5fb-0e43-4c74-afec-b1c3129a6770" absoluteBounds="3.75, 6.75, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/ClassesDataContext/Condition" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c4a5cf2a-e38d-4cc9-83fa-ddf2d6d3288a" absoluteBounds="3.765, 7.21, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0d2d4575-5951-443a-a5ca-5a90d01ea8fd" absoluteBounds="6.75, 4.75, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/ClassesDataContext/ConditionDocument" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9a841b68-8d31-4d3c-aecc-05964fbaf0bc" absoluteBounds="6.765, 5.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="15b1063a-69cb-46db-b7fa-d50555114c59" absoluteBounds="6.75, 7.75, 2, 1.3862939453124996">
+      <DataClassMoniker Name="/ClassesDataContext/ConditionIngredient" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bf60e97c-3072-4ca1-b53c-9aecb5182ebf" absoluteBounds="6.765, 8.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="493ea32e-94d8-4f81-a166-6294eca20296" absoluteBounds="9.75, 0.75, 2, 2.7324039713541666">
+      <DataClassMoniker Name="/ClassesDataContext/Document" />
+      <nestedChildShapes>
+        <elementListCompartment Id="fba9a6a9-552e-442e-ab40-791d2be2ddea" absoluteBounds="9.765, 1.21, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1213380d-2a36-4a84-b33e-08066179c4fd" absoluteBounds="0.75, 9.75, 2, 1.9631982421874987">
+      <DataClassMoniker Name="/ClassesDataContext/EndUse" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8561549e-b9d7-4a61-93aa-8e7572553266" absoluteBounds="0.765, 10.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="82619762-64f2-4b7e-bfc9-e7c1119484e6" absoluteBounds="9.75, 4.75, 2, 3.3093082682291666">
+      <DataClassMoniker Name="/ClassesDataContext/Event" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a31217d7-5dcd-4769-bd31-7a8de8b2a4f5" absoluteBounds="9.765, 5.21, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="935d89b9-e5c5-4430-bb4b-52ea69d93e64" absoluteBounds="9.75, 9.75, 2, 1.3862939453124987">
+      <DataClassMoniker Name="/ClassesDataContext/EventCertificate" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3d5f4ae2-1b12-4543-a37b-7c21ace0e0ff" absoluteBounds="9.765, 10.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e6d466be-ff06-47f1-bdb9-a2950845b767" absoluteBounds="3.75, 10.75, 2, 1.3862939453124987">
+      <DataClassMoniker Name="/ClassesDataContext/EventCondition" />
+      <nestedChildShapes>
+        <elementListCompartment Id="940edd4f-78da-4f1c-82d3-e08440024c72" absoluteBounds="3.765, 11.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="44e38da6-3d05-428a-84b7-444ff18d6d73" absoluteBounds="12.75, 0.75, 2, 1.3862939453125003">
+      <DataClassMoniker Name="/ClassesDataContext/EventDocument" />
+      <nestedChildShapes>
+        <elementListCompartment Id="071d4402-47e9-40b4-b938-8dc12b1b7057" absoluteBounds="12.765, 1.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8a816410-4c37-4198-af39-aca684a81190" absoluteBounds="12.75, 3.75, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/ClassesDataContext/EventPermission" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6de0c0f3-c35c-4dac-a25e-e6a9805b25e8" absoluteBounds="12.765, 4.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a24879fb-8df3-418f-ac33-9715ba61d24f" absoluteBounds="12.75, 6.75, 2, 1.3862939453124996">
+      <DataClassMoniker Name="/ClassesDataContext/EventStore" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3fa45bae-4cee-4ce3-ae33-61734dda603d" absoluteBounds="12.765, 7.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8d16db4c-69fa-47aa-8571-825bdd5ed4f5" absoluteBounds="6.75, 12.75, 2, 1.3862939453124987">
+      <DataClassMoniker Name="/ClassesDataContext/EventTask" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4676139b-eda8-40a0-a01c-bd0f919563c5" absoluteBounds="6.765, 13.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6ae0ddd5-067e-4173-b40e-a7d8793d7d35" absoluteBounds="12.75, 9.75, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/ClassesDataContext/EventType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="71d33c44-83ab-41b5-bf42-cc0120191fd9" absoluteBounds="12.765, 10.21, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c21751e5-563a-4694-8612-e4bdd9f9e2f0" absoluteBounds="9.75, 12.75, 2, 2.1554996744791666">
+      <DataClassMoniker Name="/ClassesDataContext/Ingredient" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cf425393-21e2-4a11-aab9-37361ac93657" absoluteBounds="9.765, 13.21, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9b2b7797-f0a0-4ffe-add0-711bc2622a32" absoluteBounds="12.75, 12.75, 2, 1.1939925130208344">
+      <DataClassMoniker Name="/ClassesDataContext/Page" />
+      <nestedChildShapes>
+        <elementListCompartment Id="018363e9-f133-4f99-92f8-4df3d0da38ae" absoluteBounds="12.765, 13.21, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="bdd95ea9-7596-4458-a511-ad02019c3077" absoluteBounds="0.75, 13.75, 2, 1.3862939453124987">
+      <DataClassMoniker Name="/ClassesDataContext/Permission" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2a1bdd9a-a422-4a1a-94b5-997ff13fd6ed" absoluteBounds="0.765, 14.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4f4d5d0e-6c07-41b5-8bdf-4c70bf3bb747" absoluteBounds="12.75, 14.75, 2, 6.0015283203125005">
+      <DataClassMoniker Name="/ClassesDataContext/Product" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f055c1f9-b916-4f5b-add1-e6756bc063e3" absoluteBounds="12.765, 15.21, 1.9700000000000002, 5.4415283203125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1674c1ea-ea6a-46ed-b46d-43e4325f655d" absoluteBounds="15.75, 0.75, 2, 1.9631982421875003">
+      <DataClassMoniker Name="/ClassesDataContext/ProductCatalog" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9f4bccc3-9769-4c0d-8de9-6fa2fe3128af" absoluteBounds="15.765, 1.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="786689c6-e280-452f-9af2-d190ac2bb175" absoluteBounds="15.75, 3.75, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/ClassesDataContext/ProductCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2e25aef3-1729-41c3-ab56-9c272df884b6" absoluteBounds="15.765, 4.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4a00f9ff-d8cc-49b7-aeee-2a55aa127da3" absoluteBounds="3.75, 15.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ClassesDataContext/ProductCondition" />
+      <nestedChildShapes>
+        <elementListCompartment Id="15610627-dfc8-4401-8318-925347aa9182" absoluteBounds="3.765, 16.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f1dccdfe-391d-42c2-b455-f4d47fc28215" absoluteBounds="15.75, 6.75, 2, 1.3862939453124996">
+      <DataClassMoniker Name="/ClassesDataContext/ProductEndUse" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c33e32fd-640d-498b-b05b-468be7de305f" absoluteBounds="15.765, 7.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c2e470c0-bb0c-46c1-a491-b757af450655" absoluteBounds="6.75, 15.75, 2, 1.1939925130208327">
+      <DataClassMoniker Name="/ClassesDataContext/ProductIngredient" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8334af52-a902-40de-8dcc-a904a57caf5e" absoluteBounds="6.765, 16.21, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="96635d6c-23a0-4186-87b7-ca144b81c576" absoluteBounds="15.75, 9.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ClassesDataContext/Role" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b1c7452b-1291-4a54-a168-ebce70915551" absoluteBounds="15.765, 10.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="157c961d-1eaf-417a-9c8e-4364f14f4246" absoluteBounds="15.75, 12.75, 2, 1.3862939453124987">
+      <DataClassMoniker Name="/ClassesDataContext/RolePermission" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c08c5fe1-10b4-41dc-8420-cf5b3affb2f9" absoluteBounds="15.765, 13.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="bb10bf40-c1f5-4d53-93a1-56ee3edd97d6" absoluteBounds="15.75, 15.75, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/ClassesDataContext/Schedule" />
+      <nestedChildShapes>
+        <elementListCompartment Id="804578cc-ec51-4bd2-95a8-b34afe7f0328" absoluteBounds="15.765, 16.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="05c245c9-9ac5-4c4b-b838-4b8042960078" absoluteBounds="6.75, 17.75, 2, 1.3862939453125023">
+      <DataClassMoniker Name="/ClassesDataContext/Shelftalker" />
+      <nestedChildShapes>
+        <elementListCompartment Id="13e4629b-2f19-451c-a900-5f5d442c8dc0" absoluteBounds="6.765, 18.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ebdd5d96-0805-4a00-bebf-5afeeab97ff2" absoluteBounds="18.75, 0.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ClassesDataContext/StockLevel" />
+      <nestedChildShapes>
+        <elementListCompartment Id="61b403df-d1f1-4ef3-bb91-a1e38749d56a" absoluteBounds="18.765, 1.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c9746a40-5471-453e-8eb6-5a5a684b8949" absoluteBounds="0.75, 18.75, 2, 6.3861311848958309">
+      <DataClassMoniker Name="/ClassesDataContext/Store" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d5466704-57ba-4c0c-98b2-80d119e89c93" absoluteBounds="0.765, 19.21, 1.9700000000000002, 5.826131184895833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d69e9db8-384b-4317-a439-d0647b53ce5c" absoluteBounds="18.75, 3.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ClassesDataContext/SystemSetting" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1d5f7aad-526e-446c-9479-e91f174613bc" absoluteBounds="18.765, 4.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b23a6457-fbb8-45a2-9258-0aee03e1f365" absoluteBounds="18.75, 6.75, 2, 3.3093082682291666">
+      <DataClassMoniker Name="/ClassesDataContext/Task" />
+      <nestedChildShapes>
+        <elementListCompartment Id="61f0c8d9-1440-4806-a209-aa3383e49d82" absoluteBounds="18.765, 7.21, 1.9700000000000002, 2.7493082682291665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="d98dfc77-7f53-4ec0-b879-249024eb6d3b" absoluteBounds="18.75, 11.75, 2, 1.3862939453124987">
+      <DataClassMoniker Name="/ClassesDataContext/TaskDocument" />
+      <nestedChildShapes>
+        <elementListCompartment Id="26955ebc-0f20-4bad-9c95-043be692e0ec" absoluteBounds="18.765, 12.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="8df61cbe-8371-4ba1-986b-dce4be4bc3b5" absoluteBounds="18.75, 14.75, 2, 1.5785953776041666">
+      <DataClassMoniker Name="/ClassesDataContext/TaskRole" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e8b1cb1f-33db-417c-8058-440c29c2e51d" absoluteBounds="18.765, 15.21, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="deb9c356-1e1e-4097-9310-b70e36ec1f29" absoluteBounds="15.75, 18.75, 2, 1.3862939453125023">
+      <DataClassMoniker Name="/ClassesDataContext/TaskStore" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d97bd10f-384f-42b4-aeed-0d7553583d0d" absoluteBounds="15.765, 19.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="990bc729-1296-436f-8f33-a2c15613e0cd" absoluteBounds="18.75, 17.75, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/ClassesDataContext/TaskUserAccount" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2b969a9f-2643-4324-a40c-7f7d956e71a3" absoluteBounds="18.765, 18.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f6c55976-3f9e-46b8-b35c-60d8de7f6242" absoluteBounds="3.75, 20.75, 2, 1.3862939453125023">
+      <DataClassMoniker Name="/ClassesDataContext/Trace" />
+      <nestedChildShapes>
+        <elementListCompartment Id="2ace6cd7-258d-494c-afd3-9c9bb713cc79" absoluteBounds="3.765, 21.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4436dfc7-24f0-400c-90c2-aad58ef76fbd" absoluteBounds="6.75, 20.75, 2, 1.9631982421875023">
+      <DataClassMoniker Name="/ClassesDataContext/UnitOfMeasure" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cadd3db8-4cc3-4af6-aeed-88476f5191ec" absoluteBounds="6.765, 21.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="22fda564-cfee-44eb-b0a6-8d3a6523a04d" absoluteBounds="18.75, 20.75, 2, 3.5016097005208309">
+      <DataClassMoniker Name="/ClassesDataContext/UserAccount" />
+      <nestedChildShapes>
+        <elementListCompartment Id="34918367-9205-48e9-ac34-1b9de1efbe2f" absoluteBounds="18.765, 21.21, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c1fe6c5a-bf37-4cb3-a790-c2c0b90c45d5" absoluteBounds="21.75, 0.75, 2, 1.3862939453125003">
+      <DataClassMoniker Name="/ClassesDataContext/UserAccountRole" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5d4bddcc-c2c5-4851-a9f1-b005ec6a49bd" absoluteBounds="21.765, 1.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="66b30259-4bd9-43f3-a5e3-af8a3c477d32" absoluteBounds="21.75, 3.75, 2, 2.9247054036458326">
+      <DataClassMoniker Name="/ClassesDataContext/Calendar" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3d96f315-c4b9-4b0b-a26d-94f109f728bd" absoluteBounds="21.765, 4.21, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

@@ -1,0 +1,117 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Master.Master.cs" Inherits="Web.Header" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <link href="favicon.ico" rel="shortcut icon" type="image/x-icon" />
+        <meta name="viewport" content="width=device-width" />
+        <link href="Site.css" rel="stylesheet" />
+
+        <script src="Scripts/modernizr-2.7.1.js"></script>
+        <script src="Scripts/jquery-2.0.3.js"></script>
+        <script type='text/javascript'>//<![CDATA[ 
+            $(function () {
+                $('#SearchText').keyup(function () {
+                    if ($(this).val() === '') {
+                        $('.SearchDiv').removeClass('populated');
+                    } else {
+                        $('.SearchDiv').addClass('populated');
+                    }
+                })
+
+                $('#SearchText').focus(function () {
+                    $('.SearchDiv').addClass('focused');
+                });
+
+                $('#SearchText').blur(function () {
+                    $('.SearchDiv').removeClass('focused');
+                });
+
+
+            });//]]>  
+
+        </script>
+</head>
+<body>
+    <div class="page-wrapper">
+        <form runat="server" method="post" target="_self">
+            <header>
+                <div class="content-wrapper">
+                    <div class="float-left">
+                        <div class="site-title">
+                            <a href="default.aspx">
+                                <img src="Images/sm_logo.png" alt="Savemor Logo" />
+                            </a>
+                        </div>
+                    </div>
+                    <div class="float-right">
+                        <section id="login">
+                            <table class="accountbuttons">
+                                <tr>
+                                    <td class="registerbutton">
+                                        <a href="Register.aspx" id="RegisterLink">Register</a>
+                                    </td>
+                                    <td class="loginbutton">
+                                        <a href="Login.aspx" id="LoginLink">Log In</a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </section>
+                        <nav>
+                            <div class="menu">
+                                <a href="default.aspx">Home</a>
+                                <a href="Cart.aspx">View-Cart</a>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="greenborder">
+                        <img class="green-border-left" src="Images/greenborderleft.png" />
+                        <img class="green-border-middle" src="Images/greenbordermiddle.png" />
+                        <img class="green-border-right" src="Images/greenborderright.png" />
+                    </div>
+
+                    <img class="search-bar" src="Images/searchbar.png" />
+                    <asp:ImageButton runat="Server" ID="btnSearch" CssClass="search-button" ImageUrl="Images/blank.png" OnClick="btnSearch_Click" BorderStyle="None" EnableViewState="True"></asp:ImageButton>
+                    <asp:TextBox runat="server" Text="" ID="SearchText" CssClass="SearchText" MaxLength="100" ClientIDMode="Static" TextMode="Search" ToolTip="Search by brand name, category, product name, illness or condition" Wrap="False" />
+                    <!--<div class="SearchDiv" id="SearchDiv">
+                        <label class="SearchLabel" for="SearchText">Search by brand name, category, product name, illness or condition</label>
+                    </div>-->
+                </div>
+            </header>
+            <div>
+                <asp:ContentPlaceHolder ID="body" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+            <footer>
+                <div class="footer">
+                    <nav>
+                        <br />
+                        <h3>Save up to <% = Web.Helper.GetMaxCategorySaving() %>% on your Health and Beauty!</h3>
+                        <br />
+                        <div class="footer-links">
+                            <table class="footer-links">
+                                <tr>
+                                    <td><a href="FreeServices.aspx">Free Services</a></td>
+                                    <td><a href="Stores.aspx">Stores</a></td>
+                                    <td><a href="Catalogues.aspx">Catalogues</a></td>
+                                    <td><a href="ReturnPolicy.aspx">Return Policy</a></td>
+                                    <td><a href="Disclaimers.aspx">Disclaimers</a></td>
+                                    <td><a href="PrivacyAndTerms.aspx">Privacy &amp; Terms</a></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <br />
+                        <div class="copyright">
+                            Savemor Pharmacy<br />
+                        </div>
+                        <div class="webdesign"><a href="http://www.vaderconsulting.com.au">Website by Vader Consulting &copy; 2014</a></div>
+                    </nav>
+                </div>
+            </footer>
+        </form>
+    </div>
+</body>
+</html>
