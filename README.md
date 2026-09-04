@@ -24,6 +24,10 @@ C# ASP.NET website for Savemor Pharmacy: catalogue, search, cart, and related pr
 
 Open `Savemor.sln` in Visual Studio.
 
+## Requirements
+
+- Visual Studio 2013, .NET Framework 3.5, .NET Framework 4.5
+
 ## Attribution and provenance
 
 - **Assembly company:** Vader Consulting
