@@ -30,6 +30,8 @@ Open `Savemor.sln` in Visual Studio.
 
 ## Attribution and provenance
 
+Working copy from my Historical Dev folder.
+
 - **Assembly company:** Vader Consulting
 - **Assembly copyright:** Copyright ©  2013, Copyright ©  2014, Copyright © Vader Consulting 2013
 
