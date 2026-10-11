@@ -1,6 +1,6 @@
 # Third-Party Notices — Savemor
 
-Dave Robinson / VaderConsulting authored the Savemor website and data-access code in this repository (MIT; see `LICENSE`).
+Dave Robinson / Vader Consulting authored the Savemor website and data-access code in this repository (MIT; see `LICENSE`).
 
 The following bundled front-end libraries are third-party:
 
